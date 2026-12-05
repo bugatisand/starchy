@@ -1,0 +1,319 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Starchy1234212 · Chat</title><style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202123}button,select,textarea,input{font:inherit;color:inherit}button,select,summary,label.attach{cursor:pointer}button,select{border:0;background:transparent;border-radius:10px;padding:7px 10px}button:hover,select:hover,summary:hover{background:#f0f2f4}button:disabled{opacity:.45}button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid #4985cf}.rail{width:51px;background:#f7f7f7;border-right:1px solid #eee;text-align:center;padding-top:14px}.rail button{font-size:20px;display:block;margin:0 auto 10px}aside{width:clamp(200px,18vw,315px);border-right:1px solid #eee;padding:15px 17px;overflow:auto}aside strong{font-size:21px;letter-spacing:-.7px}aside button{display:block;text-align:left;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sidehead,header,.tools,.row{display:flex;align-items:center;gap:8px}.sidehead{justify-content:space-between;margin-bottom:16px}.sidehead button{width:auto}h2,small{color:#717478;font-size:14px;font-weight:500}h2{margin-top:30px}main{flex:1;min-width:0;display:flex;flex-direction:column}header{padding:12px 18px;border-bottom:1px solid #f2f2f2}header span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.end{margin-left:auto}.thread{overflow:auto;flex:1}.column,form,#warning{width:min(850px,calc(100% - 40px));margin:auto}article{white-space:pre-wrap;overflow-wrap:anywhere;margin:20px 0;line-height:1.65}.user{background:#eaf4ff;border-radius:22px;width:fit-content;max-width:80%;margin-left:auto;padding:10px 18px}pre{background:#f7f8fa;padding:14px;border-radius:12px;overflow:auto;font-size:14px}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.8px;line-height:1.1;margin-bottom:8px}.welcome{padding:10vh 0 0}.welcome small{font-size:16px}.dock{padding:12px 0 18px}form{border:1px solid #dedfe2;border-radius:24px;padding:12px;box-shadow:0 4px 20px #00000009}textarea{resize:vertical;width:100%;border:0;background:white;border-radius:8px;padding:5px 9px;min-height:44px}#send{background:#3474c8;color:white;border-radius:50%;width:40px;height:40px;font-size:22px;padding:0}.tools select{margin-left:auto;font-size:14px}.tools details{position:relative}.tools summary{list-style:none;font-size:23px;padding:0 10px;border-radius:9px}.pop{position:absolute;bottom:120%;background:white;border:1px solid #ddd;border-radius:16px;padding:12px;box-shadow:0 4px 18px #0001;width:220px}.attach{display:block;padding:8px}.attach input{width:100%;font-size:12px}#panel{width:240px;border-left:1px solid #eee;padding:20px;overflow:auto}#panel button{display:block;text-align:left}.hide aside{display:none}.pending{display:flex;gap:8px;align-items:center;margin:15px 0}.pending:before{content:'';width:10px;height:10px;border-radius:50%;background:#4282cb;animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.3}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}#status,#warning{display:block;font-size:13px;color:#666}#warning{color:#91471a}#stage{margin-bottom:16px}dialog{border:1px solid #ddd;border-radius:20px;width:min(430px,90vw)}dialog textarea{border:1px solid #ddd}button.selected{background:#edf0f3}#panel[hidden], [hidden]{display:none!important}@media(max-width:900px){#panel{position:fixed;right:0;top:54px;background:white;box-shadow:0 4px 20px #0002;max-height:70vh;z-index:3}}@media(max-width:720px){.rail{width:40px}aside{position:fixed;top:0;bottom:0;left:40px;background:white;z-index:3;box-shadow:8px 0 22px #0001}.column,form,#warning{width:calc(100% - 20px)}}
+</style><nav class="rail" aria-label="Navigation"><button id="toggle" aria-label="Toggle chat sidebar">☰</button><button id="settings" aria-label="Settings">⚙</button></nav><aside><div class="sidehead"><strong>Starchy1234212</strong><button id="hide" aria-label="Close sidebar">◧</button></div><button id="fresh">✎　New chat</button><button id="research">⌕　Research a topic</button><h2>Recent chats</h2><div id="history"></div></aside><main><header><span id="title">New chat</span><button class="end" id="outputs">☷　Outputs</button></header><div class="thread"><div class="column"><div class="welcome"><h1>What can I help with?</h1><small>Ask a question, paste code, or attach a file.</small></div><div id="log"></div><div id="stage"><div class="pending" hidden role="status">Thinking…</div><small id="status" role="status"></small><article id="partial"></article></div></div></div><div class="dock"><form><textarea id="prompt" placeholder="Message Starchy" aria-label="Message" rows="2" maxlength="6000" required></textarea><small id="attachments"></small><div class="tools"><details><summary aria-label="Attach file">＋</summary><div class="pop"><label class="attach">Photo or video<input id="media" type="file" accept="image/*,video/*"></label><label class="attach">PDF or text<input id="file" type="file" accept=".pdf,.txt"></label><button id="clearDoc" type="button">Remove attachments</button></div></details><select id="mode" aria-label="Thinking mode"><option value="fast" selected>Fast</option><option value="think">Thinking</option><option value="heavy">Heavy Thinking</option></select><button id="send" aria-label="Send">↑</button></div></form><small id="warning"></small></div></main><section id="panel" hidden><h2>Outputs</h2><div id="files"></div><h2>Reference</h2><small id="doc"></small></section><dialog><h2>Personality</h2><textarea id="persona" rows="4" maxlength="800">You are Starchy, a capable coding and general assistant. Be accurate, explain clearly, and flag uncertainty.</textarea><button id="done">Done</button></dialog>
+<dialog id="researchDialog"><div class="row"><h2>Research a topic</h2><button class="end" id="endResearch">Close</button></div><form id="searchTopic" style="width:100%;box-shadow:none"><label for="topic">Search Wikipedia and Wikibooks</label><input id="topic" required maxlength="160" placeholder="e.g. How compilers work" style="width:100%;padding:8px"><button id="runResearch">Search and save</button></form><small id="researchStatus" role="status"></small><div id="researchResults"></div></dialog><script type="text/plain" id="worker">const sources=['https://cdn.jsdelivr.net/npm/','https://unpkg.com/'];
+async function getRuntime(){
+ for(const base of sources){
+  try{return await import(base+'@huggingface/transformers@3.7.2/dist/transformers.min.js')}catch{}
+ }
+ throw Error('AI runtime download failed from jsDelivr and unpkg. Open the downloaded HTML in Chrome or Edge with internet access and allow either host.');
+}
+let engine,modelID;
+const nativeFetch=self.fetch.bind(self);
+self.fetch=async function(input,init){
+ const url=new URL(input instanceof Request?input.url:input,self.location.href);
+ if(!['http:','https:'].includes(url.protocol))return nativeFetch(input,init);
+ const publicAsset=url.origin==='https://huggingface.co' &&
+  /^\/onnx-community\/Qwen2\.5-Coder-(0\.5B|1\.5B|3B)-Instruct\/resolve\//.test(url.pathname) &&
+  ['GET','HEAD'].includes(init?.method || (input instanceof Request?input.method:'GET'));
+ if(publicAsset){
+  let original;
+  try{
+   original=await nativeFetch(input,init);
+   if(original.ok || original.status===404)return original;
+  }catch(err){if(err.name==='AbortError')throw err}
+  const mirror=new URL(url.pathname,'https://hf-mirror.com');
+  const filename=url.pathname.split('/').pop();
+  postMessage({status:'Trying backup download for '+filename+'…'});
+  try{
+   const options={method:init?.method||(input instanceof Request?input.method:'GET'),credentials:'omit',referrerPolicy:'no-referrer',signal:init?.signal||(input instanceof Request?input.signal:undefined)};
+   const range=new Headers(init?.headers||(input instanceof Request?input.headers:undefined)).get('Range');
+   if(range)options.headers={Range:range};
+   const result=await nativeFetch(mirror.href,options);
+   if(result.ok || result.status===404)return result;
+   throw Error('HTTP '+result.status);
+  }catch(err){
+   if(err.name==='AbortError')throw err;
+   throw Error('Could not download '+filename+' from huggingface.co or hf-mirror.com. Open the downloaded file directly in Chrome or Edge and try a different network.');
+  }
+ }
+ for(let attempt=0;attempt<2;attempt++){
+  try{
+   const response=await nativeFetch(input,attempt?{...init,cache:'reload'}:init);
+   if(!attempt && [408,429,502,503,504].includes(response.status)){await new Promise(r=>setTimeout(r,750));continue}
+   return response;
+  }catch(e){
+   if(e.name==='AbortError')throw e;
+   if(attempt)throw Error('Download failed on '+url.hostname+' ('+url.pathname.split('/').pop()+'). Check your connection and allow this host, then press Send again.');
+   await new Promise(r=>setTimeout(r,500));
+  }
+ }
+};
+
+let queue=Promise.resolve();
+onmessage=({data})=>{queue=queue.then(()=>handle(data))};
+async function handle({mode,messages,warm}){
+ try{
+  const R=await getRuntime();
+  R.env.allowLocalModels=false;
+  R.env.backends.onnx.wasm.numThreads=1;
+  const size={fast:'0.5B',think:'1.5B',heavy:'3B'}[mode];
+  const id='onnx-community/Qwen2.5-Coder-'+size+'-Instruct';
+  let lastProgress=0;
+  const status=text=>postMessage({status:text});
+  if(id!==modelID){
+   if(engine){await engine.dispose();engine=null;modelID=null}
+   status('Loading the '+size+' model…');
+   const opts={dtype:'q4',progress_callback:p=>{if(p.status==='progress' && performance.now()-lastProgress>200){lastProgress=performance.now();status('Loading '+p.file+' · '+Math.round(p.progress)+'%')}}};
+   if(navigator.gpu){try{engine=await R.pipeline('text-generation',id,{...opts,device:'webgpu'})}catch{status('Loading CPU version…')}}
+   if(!engine)engine=await R.pipeline('text-generation',id,{...opts,device:'wasm'});
+   modelID=id;
+  }
+  if(warm){postMessage({ready:mode});return}
+  status(mode==='heavy'?'Preparing a draft…':'Preparing your answer…');
+  if(mode==='heavy'){
+   const draft=await engine(messages,{max_new_tokens:320,do_sample:false});
+   const text=draft[0].generated_text.at(-1).content;
+   messages.push({role:'assistant',content:text},{role:'user',content:'Review the draft for mistakes, missed requirements, and edge cases. Give your final answer to my original question.'});
+   status('Reviewing the draft…');
+  }
+  let pending='',lastFlush=-Infinity;
+  function flush(){
+   if(!pending)return;
+   postMessage({chunk:pending});pending='';lastFlush=performance.now();
+  }
+  const streamer=new R.TextStreamer(engine.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:text=>{pending+=text;if(performance.now()-lastFlush>=75)flush()}});
+  const result=await engine(messages,{streamer,max_new_tokens:{fast:160,think:440,heavy:720}[mode],do_sample:false});
+  flush();
+  postMessage({answer:result[0].generated_text.at(-1).content});
+ }catch(e){postMessage(warm?{warmError:e.message||String(e)}:{error:e.message||String(e)})}
+};
+</script><script>
+const $=s=>document.querySelector(s),message=(s)=>$('#status').textContent=s;
+let state={chats:[[]],index:0,reference:null},engine;
+try{Object.assign(state,JSON.parse(localStorage.getItem('starchy-v2')||'{}'))}catch{}
+if(state.persona)$('#persona').value=state.persona;
+function save(){state.persona=$('#persona').value;try{localStorage.setItem('starchy-v2',JSON.stringify(state))}catch{$('#warning').textContent='Browser storage is full or unavailable. This session is in memory only.'}}
+$('#fresh').onclick=()=>{if(state.chats[state.index].length){state.index=state.chats.push([])-1;save();draw()}$('#prompt').focus()};$('#persona').onchange=save;$('#clearDoc').onclick=()=>{state.reference=null;$('#media').value='';$('#file').value='';save();draw()};
+$('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>10e6)throw Error('Choose a file under 10 MB.');let text='';if(f.name.toLowerCase().endsWith('.pdf')){let pdf=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');pdf.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';let doc=await pdf.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=doc.numPages;i++){let page=await doc.getPage(i);text+=(await page.getTextContent()).items.map(x=>x.str).join(' ')+'\n';if(text.length>500000)break}await doc.destroy()}else{text=await f.text()}if(text.length>500000)throw Error('Choose a shorter document (under 500,000 characters).');if(!text.trim())throw Error('No text found. Scanned PDFs need OCR.');state.reference={name:f.name,text};save();draw();message('Document ready.')}catch(err){message(err.message)}};
+function rank(q,items){let words=new Set(q.toLowerCase().match(/\w{3,}/g)||[]);return items.map(text=>({text,score:[...new Set(text.toLowerCase().match(/\w{3,}/g)||[])].filter(x=>words.has(x)).length})).sort((a,b)=>b.score-a.score)}
+const sources=['https://cdn.jsdelivr.net/npm/','https://unpkg.com/'];
+async function getRuntime(){
+ for(const base of sources){
+  try{return await import(base+'@huggingface/transformers@3.7.2/dist/transformers.min.js')}catch{}
+ }
+ throw Error('AI runtime download failed from jsDelivr and unpkg. Open the downloaded HTML in Chrome or Edge with internet access and allow either host.');
+}
+
+let captioner, loadedMode;
+function progress(p){
+    if(p.status==='progress') message('Downloading '+p.file+' · '+Math.round(p.progress)+'%');
+}
+async function visualNotes(file, runtime){
+    if(!file) return '';
+    const url=URL.createObjectURL(file);
+    let video;
+    try {
+        const frames=[];
+        if(file.type.startsWith('video/')){
+            video=document.createElement('video');
+            video.muted=true;
+            video.preload='auto';
+            function waitFor(event,action){
+                return new Promise((resolve,reject)=>{
+                    const timer=setTimeout(()=>finish(Error('Video decoding timed out. Try an MP4 clip.')),20000);
+                    const success=()=>finish(), failure=()=>finish(Error('Unsupported video format.'));
+                    function finish(err){
+                        clearTimeout(timer);
+                        video.removeEventListener(event,success);
+                        video.removeEventListener('error',failure);
+                        err?reject(err):resolve();
+                    }
+                    video.addEventListener(event,success);
+                    video.addEventListener('error',failure);
+                    action();
+                });
+            }
+            await waitFor('loadeddata',()=>{video.src=url});
+            if(!Number.isFinite(video.duration)||!video.duration) throw Error('Unknown video duration.');
+            for(const fraction of [0.1,0.5,0.9]){
+                let t=video.duration*fraction;
+                await waitFor('seeked',()=>{video.currentTime=t});
+                const canvas=document.createElement('canvas');
+                const scale=Math.min(1,512/Math.max(video.videoWidth,video.videoHeight));
+                canvas.width=Math.max(1,Math.round(video.videoWidth*scale));
+                canvas.height=Math.max(1,Math.round(video.videoHeight*scale));
+                canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height);
+                frames.push([t.toFixed(1)+' seconds',canvas.toDataURL('image/jpeg')]);
+            }
+        } else frames.push(['Photo',url]);
+        if(!captioner){
+            message('Loading the image caption model…');
+            captioner=await runtime.pipeline('image-to-text','Xenova/vit-gpt2-image-captioning',
+                {device:'wasm',dtype:'q8',progress_callback:progress});
+        }
+        const lines=[];
+        for(const [label,frame] of frames){
+            message('Reading '+label+'…');
+            const result=await captioner(frame,{max_new_tokens:32});
+            lines.push(label+': '+result[0].generated_text.trim());
+        }
+        return 'Automatic captions for '+file.name+' (approximate):\n'+lines.join('\n');
+    } finally {
+        if(video){video.removeAttribute('src');video.load()}
+        URL.revokeObjectURL(url);
+    }
+}
+let busy=false,worker,epoch=0;
+function scrollDown(){const t=$('.thread');t.scrollTop=t.scrollHeight}
+function renderContent(node,text){
+ text.split(/(```[\s\S]*?(?:```|$))/).forEach(part=>{
+  if(part.startsWith('```')){const pre=document.createElement('pre');pre.textContent=part.replace(/^```[^\n]*\n?/,'').replace(/```$/,'');node.append(pre)}
+  else node.append(document.createTextNode(part));
+ })
+}
+function tags(text){
+ const stop=new Set('the this that what when with should could would please from about does make help have give write using want'.split(' '));
+ return new Set((text.toLowerCase().match(/[a-z0-9_+#.-]{2,}/g)||[]).filter(x=>!stop.has(x)));
+}
+function lessonsFor(query){
+ const words=tags(query);
+ return state.chats.flatMap(chat=>chat.flatMap((m,i)=>{
+  if(!m.lesson)return [];
+  const topic=chat[i-1]?.content||'';
+  const score=[...tags(topic+' '+m.lesson)].filter(x=>words.has(x)).length;
+  return score?[{score,note:m.lesson}]:[];
+ })).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>x.note);
+}
+function feedback(article,m){
+ const row=document.createElement('div');
+ const button=(title,fn)=>{const b=document.createElement('button');b.textContent=title;b.onclick=fn;row.append(b)};
+ const record=(kind,note)=>{m.kind=kind;m.lesson=note;save();draw()};
+ button('Worked',()=>{const note=prompt('What worked that Starchy should reuse?',m.lesson||m.content.slice(0,240));if(note?.trim())record('Worked',note.trim().slice(0,600))});
+ button('Correct',()=>{const note=prompt('What should Starchy do differently next time?',m.kind==='Correction'?m.lesson:'');if(note?.trim())record('Correction',note.trim().slice(0,600))});
+ if(m.lesson){const saved=document.createElement('small');saved.textContent=m.kind+' · '+m.lesson;row.append(saved);button('Forget',()=>record('',null))}
+ if(m.used?.length){const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Lessons used ('+m.used.length+')';details.append(summary);for(const note of m.used){const p=document.createElement('p');p.textContent=note;details.append(p)}row.append(details)}
+ article.append(row);
+}
+function draw(){
+ const chat=state.chats[state.index],log=$('#log'),history=$('#history');
+ $('.welcome').hidden=!!chat.length||busy;
+ $('#title').textContent=chat[0]?.content.slice(0,55)||'New chat';
+ log.replaceChildren();history.replaceChildren();$('#files').replaceChildren();
+ for(const m of chat){
+  const a=document.createElement('article');a.className=m.role;renderContent(a,m.content);log.append(a);
+  if(m.role==='assistant'){feedback(a,m);for(const src of m.sourceLinks||[]){const link=document.createElement('a');link.href=src.url;link.textContent=src.title;link.target='_blank';link.rel='noopener noreferrer';const p=document.createElement('small');p.style.display='block';p.append('Reference supplied: ',link);a.append(p)}const b=document.createElement('button');b.textContent=m.content.slice(0,42);b.onclick=()=>a.scrollIntoView({block:'start'});$('#files').append(b)}
+ }
+ if(!$('#files').childElementCount)$('#files').textContent='Replies will appear here.';
+ state.chats.forEach((c,i)=>{if(!c.length)return;const b=document.createElement('button');b.textContent=c[0].content.slice(0,44);b.classList.toggle('selected',i===state.index);b.onclick=()=>{state.index=i;save();message('');draw();scrollDown()};history.prepend(b)});
+ $('#doc').textContent=state.reference?.name||'No document attached';
+ $('#attachments').textContent=[$('#media').files[0]?.name,state.reference?.name].filter(Boolean).join(' · ');
+}
+function lock(on){
+ busy=on;$('#fresh').disabled=on;$('#history').inert=on;$('#mode').disabled=on;
+ $('#prompt').readOnly=on;$('.tools details').inert=on;$('.pending').hidden=!on;
+ $('#send').textContent=on?'■':'↑';$('#send').setAttribute('aria-label',on?'Stop':'Send');
+}
+function ensureWorker(){
+  if(!worker){const url=URL.createObjectURL(new Blob([$('#worker').textContent],{type:'text/javascript'}));worker=new Worker(url,{type:'module'});URL.revokeObjectURL(url)}
+}
+function preheat(){
+ if(busy)return;
+ worker?.terminate();worker=null;
+ try{
+  ensureWorker();
+  worker.onerror=()=>message('Model setup will retry when you send.');
+  worker.onmessage=({data})=>{
+   if(busy)return;
+   if(data.ready)message('Ready on this device.');
+   else if(data.status)message(data.status);
+   else if(data.warmError)message(data.warmError);
+  };
+  message('Getting the local model ready…');
+  worker.postMessage({mode:$('#mode').value,warm:true});
+ }catch{message('Model setup will retry when you send.')}
+}
+$('#mode').onchange=preheat;
+function stop(){epoch++;worker?.terminate();worker=null;$('#partial').textContent='';lock(false);message('Stopped. Your message is ready to send again.');draw()}
+$('#send').onclick=e=>{if(busy){e.preventDefault();stop()}};
+$('#toggle').onclick=$('#hide').onclick=()=>document.body.classList.toggle('hide');
+if(innerWidth<721)document.body.classList.add('hide');
+$('#settings').onclick=()=>$('dialog').showModal();$('#done').onclick=()=>{$('dialog').close();save()};
+$('#outputs').onclick=()=>$('#panel').hidden=!$('#panel').hidden;
+$('#media').onchange=()=>{draw();$('.tools details').open=false};
+$('#prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)$('form').requestSubmit()}};
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;
+ const q=$('#prompt').value.trim();if(!q)return;
+ const run=++epoch,chat=state.chats[state.index],mode=$('#mode').value;
+ const file=$('#media').files[0];lock(true);$('.welcome').hidden=true;$('.tools details').open=false;
+ const bubble=document.createElement('article');bubble.className='user';bubble.textContent=q;$('#log').append(bubble);
+ $('#partial').textContent='';message('');scrollDown();
+ const fail=err=>{if(run!==epoch)return;worker?.terminate();worker=null;lock(false);draw();$('#partial').textContent='';message('Could not finish. '+err+' Your message is ready to retry.');};
+ try{
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  if(run!==epoch)return;
+  let notes='';
+  if(file){const runtime=await getRuntime();runtime.env.allowLocalModels=false;runtime.env.backends.onnx.wasm.numThreads=1;notes=await visualNotes(file,runtime)}
+  if(run!==epoch)return;
+  const docs=rank(q,state.reference?.text.match(/[\s\S]{1,900}/g)||[]).slice(0,2).map(x=>x.text);
+  const memory=rank(q,state.chats.filter(c=>c!==chat).flat().filter(m=>m.role==='user').map(m=>m.content)).filter(x=>x.score).slice(0,2).map(x=>x.text.slice(0,400));
+  const user={role:'user',content:[q,notes].filter(Boolean).join('\n\n')};
+  const sources=researchFor(q);
+  const used=lessonsFor(q);
+  const messages=[{role:'system',content:$('#persona').value+'\nUse these excerpts as reference material:\n'+docs.concat(memory,sources.map(s=>s.title+' — '+s.text.slice(0,850))).join('\n')+(used.length?'\nRelevant user-approved lessons:\n'+used.join('\n'):'')},...chat.slice(mode==='fast'?-2:-8).map(m=>({...m,content:m.content.slice(0,1500)})),user];
+  ensureWorker();
+  worker.onerror=e=>fail(e.message||'Browser worker failed.');
+  worker.onmessage=({data})=>{
+   if(run!==epoch)return;
+   if(data.error)return fail(data.error);
+   if(data.status)message(data.status);
+   if(data.chunk){const t=$('.thread'),follow=t.scrollHeight-t.clientHeight-t.scrollTop<100;$('.pending').hidden=true;message('');$('#partial').append(document.createTextNode(data.chunk));if(follow)scrollDown()}
+   if('answer' in data){
+    if(!data.answer?.trim())return fail('Empty model response.');
+    chat.push(user,{role:'assistant',content:data.answer,sourceLinks:sources.map(s=>({title:s.title,url:s.url})),used});$('#prompt').value='';$('#media').value='';$('#partial').textContent='';lock(false);save();draw();message('');scrollDown();$('#prompt').focus()
+   }
+  };
+  worker.postMessage({mode,messages});
+ }catch(err){fail(err.message)}
+};
+const researchDialog=$('#researchDialog');
+state.sources??=[];
+function showSources(){
+ const list=$('#researchResults');list.replaceChildren();
+ for(const source of state.sources){
+  const item=document.createElement('p'),link=document.createElement('a');
+  link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title;
+  const description=document.createElement('small');description.style.display='block';description.textContent=source.text.slice(0,360);
+  item.append(link,description);list.append(item);
+ }
+}
+async function searchCollection(host,topic){
+ const url=new URL('https://'+host+'/w/api.php');
+ url.search=new URLSearchParams({action:'query',generator:'search',gsrsearch:topic,gsrnamespace:'0',gsrlimit:'8',prop:'extracts|info',inprop:'url',exintro:'1',explaintext:'1',exchars:'1400',exlimit:'max',format:'json',origin:'*'});
+ const response=await fetch(url,{signal:AbortSignal.timeout(20000)});
+ if(!response.ok)throw Error(host);
+ const data=await response.json();if(data.error)throw Error(host);
+ return Object.values(data.query?.pages||{}).filter(p=>p.extract?.trim()&&p.fullurl?.startsWith('https://'+host+'/')).map(p=>({title:p.title,url:p.fullurl,text:p.extract.slice(0,1400),topic}));
+}
+$('#research').onclick=()=>{showSources();researchDialog.showModal();$('#topic').focus()};
+$('#endResearch').onclick=()=>researchDialog.close();
+$('#searchTopic').onsubmit=async e=>{
+ e.preventDefault();const topic=$('#topic').value.trim();if(!topic)return;
+ const button=$('#runResearch');if(button.disabled)return;button.disabled=true;
+ const report=$('#researchStatus');report.textContent='Searching Wikipedia and Wikibooks…';
+ try{
+  const settled=await Promise.allSettled(['en.wikipedia.org','en.wikibooks.org'].map(host=>searchCollection(host,topic)));
+  const results=settled.flatMap(r=>r.status==='fulfilled'?r.value:[]);
+  const byURL=new Map([...results,...state.sources].map(x=>[x.url,x]));
+  state.sources=Array.from(byURL.values()).slice(0,120);save();showSources();
+  report.textContent=results.length+' sources found. '+(settled.some(r=>r.status==='rejected')?'A collection could not be reached. Check your connection if you want to retry.':'');
+ }finally{button.disabled=false}
+};
+function researchFor(question){
+ const words=tags(question);
+ return state.sources.map(s=>({s,score:[...tags(s.topic+' '+s.title)].filter(w=>words.has(w)).length*3+[...tags(s.text)].filter(w=>words.has(w)).length})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,2).map(x=>x.s);
+}
+
+draw();preheat();
+</script></html>
